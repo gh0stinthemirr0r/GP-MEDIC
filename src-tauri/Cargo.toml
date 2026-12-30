@@ -1,0 +1,89 @@
+[package]
+name = "gp-medic"
+version = "2.0.1"
+description = "GP/MEDIC — GlobalProtect diagnostics for Windows"
+authors = ["CNTRL Platform"]
+edition = "2021"
+
+[lib]
+name = "gp_medic_lib"
+crate-type = ["lib"]
+
+[[bin]]
+name = "GP-Medic"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+# Tauri core
+tauri = { version = "2", features = [] }
+tauri-plugin-shell = "2"
+tauri-plugin-fs = "2"
+tauri-plugin-dialog = "2"
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Async runtime
+tokio = { version = "1", features = ["full"] }
+
+# Time handling
+chrono = { version = "0.4", features = ["serde"] }
+
+# Pattern matching
+regex = "1"
+
+# File system watching
+notify = "6"
+
+# Unique identifiers
+uuid = { version = "1", features = ["v4", "serde"] }
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Error handling
+thiserror = "1"
+anyhow = "1"
+
+# Database
+sqlx = { version = "0.7", default-features = false, features = ["runtime-tokio", "sqlite"] }
+
+# System information
+sysinfo = "0.30"
+
+# Windows registry (GP state)
+winreg = "0.52"
+
+# Concurrency primitives
+parking_lot = "0.12"
+tokio-util = "0.7"
+futures = "0.3"
+
+
+# Report generation (Phase 9)
+printpdf = "0.7"
+rust_xlsxwriter = "0.79"
+
+# Windows APIs (Phase 1: process detection, adapter info)
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.52", features = [
+    "Win32_Foundation",
+    "Win32_System_Threading",
+    "Win32_System_ProcessStatus",
+    "Win32_NetworkManagement_IpHelper",
+    "Win32_NetworkManagement_Ndis",
+    "Win32_Networking_WinSock",
+    "Win32_System_Diagnostics_ToolHelp",
+] }
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true

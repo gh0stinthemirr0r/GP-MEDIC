@@ -1,0 +1,1185 @@
+[
+  {
+    "id": "GPC-28640",
+    "title": "Disconnect leaves the tunnel active",
+    "category": "Tunnel",
+    "branch": "6.4",
+    "status": "known",
+    "release": "6.4.1",
+    "scope": "Windows or macOS, on-demand connections with a passcode required to disable the app. Innovation release.",
+    "symptoms": "An approved disconnect leaves the session running.",
+    "signals": [],
+    "tests": [
+      "Confirm both portal settings with the administrator.",
+      "Check the gateway session and virtual adapter after an authorized disconnect. Record the time and keep the passcode private."
+    ],
+    "resolution": [
+      "Treat the session as active. Ask IT to manage its termination and confirm a supported fix with Palo Alto Networks.",
+      "Keep the passcode requirement in place."
+    ],
+    "verify": "The gateway closes the session and the tunnel routes disappear after an approved disconnect.",
+    "url": "https://docs.paloaltonetworks.com/globalprotect/release-notes/6-4/known-issues-in-globalprotect-6-4-1"
+  },
+  {
+    "id": "GPC-28626",
+    "title": "ARM build unavailable",
+    "category": "Installation",
+    "branch": "6.4",
+    "status": "known",
+    "release": "6.4.1",
+    "scope": "ARM endpoints considered for the 6.4.1 innovation release.",
+    "symptoms": "The release lacks an ARM package. Installation failures on ARM require a compatibility check.",
+    "signals": [],
+    "tests": [
+      "Record the processor architecture and Windows build from System Information.",
+      "Compare both with the deployment package architecture and the vendor support matrix."
+    ],
+    "resolution": [
+      "Keep ARM devices out of this rollout. Have endpoint management assign an approved, supported ARM release."
+    ],
+    "verify": "Inventory confirms the intended architecture and the service launches after sign-in.",
+    "url": "https://docs.paloaltonetworks.com/globalprotect/release-notes/6-4/known-issues-in-globalprotect-6-4-1"
+  },
+  {
+    "id": "GPC-28407",
+    "title": "Large portal configuration blocks pre-logon",
+    "category": "Connectivity",
+    "branch": "6.4",
+    "status": "fixed",
+    "release": "6.4.1",
+    "scope": "Windows 11, Connect Before Logon with a large portal configuration.",
+    "symptoms": "Before Windows sign-in, the app reports an invalid portal or no connectivity.",
+    "signals": [
+      "Invalid portal",
+      "No Network Connectivity"
+    ],
+    "tests": [
+      "Compare the same portal before and after Windows sign-in. Confirm its name, DNS response and TLS trust.",
+      "Ask the portal owner to compare policy size on affected and unaffected assignments."
+    ],
+    "resolution": [
+      "Ask IT to validate a supported build containing the fix. Access to 6.4.1 goes through the account team."
+    ],
+    "verify": "The original policy loads before sign-in and the gateway session survives the user transition.",
+    "url": "https://docs.paloaltonetworks.com/globalprotect/release-notes/6-4/globalprotect-6-4-1-addressed-issues"
+  },
+  {
+    "id": "GPC-28071",
+    "title": "Spurious captive portal lockdown alert",
+    "category": "Connectivity",
+    "branch": "6.4",
+    "status": "fixed",
+    "release": "6.4.1",
+    "scope": "Windows or macOS, authentication portal detection.",
+    "symptoms": "An early probe can display a warning even after later checks clear the detection.",
+    "signals": [
+      "Authentication Portal lockdown"
+    ],
+    "tests": [
+      "Compare the notification time with the entire probe sequence in PanGPS.",
+      "Check the effective notification policy and whether the network actually requires sign-in."
+    ],
+    "resolution": [
+      "If later probes clear the result, document the discrepancy. Ask IT about an approved fix for your branch before considering the 6.4.1 innovation release."
+    ],
+    "verify": "On a known clean network the warning stays clear. An approved guest network still prompts when expected.",
+    "url": "https://docs.paloaltonetworks.com/globalprotect/release-notes/6-4/globalprotect-6-4-1-addressed-issues"
+  },
+  {
+    "id": "GPC-27774",
+    "title": "Unexpected certificate picker with one identity",
+    "category": "Certificates",
+    "branch": "6.4",
+    "status": "fixed",
+    "release": "6.4.1",
+    "scope": "Windows or macOS, client certificate authentication with one eligible certificate.",
+    "symptoms": "The prompt for certificate selection interrupts sign-in despite a single valid choice.",
+    "signals": [
+      "select a client certificate",
+      "multiple client certificates"
+    ],
+    "tests": [
+      "Have IT count eligible certificates in the configured user or device store without exporting keys.",
+      "Check issuer, usage and validity against the portal certificate profile. Confirm there is exactly one match."
+    ],
+    "resolution": [
+      "Resolve duplicate or expired identities through managed enrollment. For a single valid match, ask IT for the correction documented in the 6.4.1 innovation release."
+    ],
+    "verify": "A fresh connection selects the correct identity without a picker.",
+    "url": "https://docs.paloaltonetworks.com/globalprotect/release-notes/6-4/globalprotect-6-4-1-addressed-issues"
+  },
+  {
+    "id": "GPC-27821",
+    "title": "Initialization fails in a FIPS deployment",
+    "category": "Connectivity",
+    "branch": "6.3",
+    "status": "known",
+    "release": "6.3.3-h18",
+    "scope": "Desktop deployments using FIPS mode. The h18 notes cite 6.2.8-h14 and 6.3.3-h15 onwards.",
+    "symptoms": "The client cannot initialize and no tunnel is established.",
+    "signals": [
+      "FIPS initialization failed",
+      "failed to initialize FIPS",
+      "FIPS mode is not supported"
+    ],
+    "tests": [
+      "Confirm the exact build and the applicable FIPS requirement with the security owner.",
+      "Correlate startup errors with the update time and compare with a supported reference endpoint."
+    ],
+    "resolution": [
+      "Keep mandatory controls enabled. Pause the rollout and obtain a supported deployment combination from Palo Alto Networks and the compliance owner."
+    ],
+    "verify": "The approved build initializes and establishes a tunnel with the required controls in force.",
+    "url": "https://docs.paloaltonetworks.com/globalprotect/release-notes/6-3/known-issues-related-to-gp-app/globalprotect-6-3-3-h18-windows-and-macos-known-issues"
+  },
+  {
+    "id": "GPC-28113",
+    "title": "Refresh stalls after a portal upgrade",
+    "category": "Connectivity",
+    "branch": "6.3",
+    "status": "fixed",
+    "release": "6.3.3-h18",
+    "scope": "Windows or macOS after a portal upgrade and one successful connection.",
+    "symptoms": "A later refresh stops during portal configuration retrieval.",
+    "signals": [
+      "Retrieving Portal Configuration"
+    ],
+    "tests": [
+      "Compare the initial connection with a subsequent refresh. Check for a later success event before treating a progress message as a stall.",
+      "Compare portal request times with the upgrade window and the last successful configuration download."
+    ],
+    "resolution": [
+      "If the portal is healthy, have IT pilot a supported release containing the h18 correction."
+    ],
+    "verify": "Refresh twice and confirm the expected gateway and tunnel address.",
+    "url": "https://docs.paloaltonetworks.com/globalprotect/release-notes/6-3/globalprotect-addressed-issues/globalprotect-6-3-3-h18-windows-and-macos-addressed-issues"
+  },
+  {
+    "id": "GPC-27956",
+    "title": "Proxy exclusions drift as DNS answers rotate",
+    "category": "Proxy",
+    "branch": "6.3",
+    "status": "fixed",
+    "release": "6.3.3-h18",
+    "scope": "Desktop Explicit Proxy clients with approved exclusions for names that return multiple short-lived addresses.",
+    "symptoms": "After DNS expiry, the proxy intercepts some requests that should follow an existing exception.",
+    "signals": [
+      "failed to refresh bypass",
+      "bypass list update failed"
+    ],
+    "tests": [
+      "Record addresses and TTLs for an approved test name through the configured resolver.",
+      "After expiry, compare the new answer set with the proxy logs for each destination. Check the effective policy."
+    ],
+    "resolution": [
+      "Have the proxy owner validate the approved exclusions and deploy a build containing the h18 refresh fix. Keep the exclusion scope unchanged."
+    ],
+    "verify": "Every returned address follows the approved policy across two DNS rotations.",
+    "url": "https://docs.paloaltonetworks.com/globalprotect/release-notes/6-3/globalprotect-addressed-issues/globalprotect-6-3-3-h18-windows-and-macos-addressed-issues"
+  },
+  {
+    "id": "GPC-27564",
+    "title": "Multicast exclusion routes missing",
+    "category": "Routing",
+    "branch": "6.3",
+    "status": "fixed",
+    "release": "6.3.3-h18",
+    "scope": "Windows or macOS with multicast prefixes in the configured route exclusions.",
+    "symptoms": "A multicast application stops receiving traffic when the VPN connects.",
+    "signals": [
+      "failed to add exclude route",
+      "failed to install exclude route"
+    ],
+    "tests": [
+      "Compare the assigned multicast exclusions with the local IPv4 route table after connection.",
+      "Check the expected interface and receiver behavior against a healthy endpoint on the same segment."
+    ],
+    "resolution": [
+      "Correct a missing assignment through the policy owner. If the assigned prefix is absent locally, ask IT to pilot the h18 fix."
+    ],
+    "verify": "The expected multicast route appears on reconnect and the approved receiver works.",
+    "url": "https://docs.paloaltonetworks.com/globalprotect/release-notes/6-3/globalprotect-addressed-issues/globalprotect-6-3-3-h18-windows-and-macos-addressed-issues"
+  },
+  {
+    "id": "GPC-27640",
+    "title": "Windows crashes after a route change and lock",
+    "category": "Connectivity",
+    "branch": "6.3",
+    "status": "fixed",
+    "release": "6.3.3-h18",
+    "scope": "Windows 11 24H2 following a route change and workstation lock.",
+    "symptoms": "A system crash interrupts the session. The note also mentions a failed self-test.",
+    "signals": [
+      "DRBG selftest failed",
+      "DRBG self-test failed"
+    ],
+    "tests": [
+      "Use existing Windows bugcheck records and compare their times with route changes and workstation lock events.",
+      "Record OS build, client build and crash signature. Avoid deliberately reproducing crashes on production machines."
+    ],
+    "resolution": [
+      "Pause deployment to this group. Route any dump through an approved secure support channel and have IT qualify a build with the h18 fix in a lab."
+    ],
+    "verify": "Normal use on a supervised pilot shows no repeat bugchecks or self-test failures.",
+    "url": "https://docs.paloaltonetworks.com/globalprotect/release-notes/6-3/globalprotect-addressed-issues/globalprotect-6-3-3-h18-windows-and-macos-addressed-issues"
+  },
+  {
+    "id": "GPC-27907",
+    "title": "Prisma Access rejects pre-logon connections",
+    "category": "Certificates",
+    "branch": "6.3",
+    "status": "known",
+    "release": "6.3.3-h16",
+    "scope": "Windows Connect Before Logon with full-chain verification and both portal and gateways on Prisma Access.",
+    "symptoms": "Gateway attempts fail before Windows sign-in, even when the gateway is reachable later.",
+    "signals": [
+      "network connection is unreachable or the gateway is unresponsive"
+    ],
+    "tests": [
+      "Verify the hosting model and full-chain policy with the administrator. Compare pre-logon and interactive results.",
+      "Have IT check the presented chain, device trust store and system clock. Separate missing trust from a client regression."
+    ],
+    "resolution": [
+      "Keep certificate checks enabled and reject unexpected prompts. Escalate with the client build, affected phase and chain validation results for an approved fix."
+    ],
+    "verify": "Before sign-in, the client validates the chain and connects without warnings or repeated prompts.",
+    "url": "https://docs.paloaltonetworks.com/globalprotect/release-notes/6-3/known-issues-related-to-gp-app/globalprotect-6-3-3-h16-windows-and-macos-known-issues"
+  },
+  {
+    "id": "GPC-27851",
+    "title": "Portal address fails certificate validation",
+    "category": "Certificates",
+    "branch": "6.3",
+    "status": "fixed",
+    "release": "6.3.3-h16",
+    "scope": "Desktop after a client upgrade, during configuration download or gateway authentication.",
+    "symptoms": "The app reports a gateway outage when a request uses the portal IP in place of the expected DNS name.",
+    "signals": [
+      "certificate name mismatch",
+      "certificate subject name does not match",
+      "hostname mismatch"
+    ],
+    "tests": [
+      "Compare the configured portal name with the name used in failed requests and certificate subject alternatives.",
+      "Check DNS answers and compare a managed reference machine. An incorrect portal entry or certificate can produce similar symptoms."
+    ],
+    "resolution": [
+      "Have IT correct a bad portal assignment or certificate. For a confirmed client substitution, pilot the h16 correction with verification enabled."
+    ],
+    "verify": "The configured DNS name validates and both configuration retrieval and gateway sign-in complete.",
+    "url": "https://docs.paloaltonetworks.com/globalprotect/release-notes/6-3/globalprotect-addressed-issues/globalprotect-6-3-3-h16-windows-and-macos-addressed-issues"
+  },
+  {
+    "id": "GPC-27555",
+    "title": "Hourly disconnect during portal refresh",
+    "category": "Tunnel",
+    "branch": "6.3",
+    "status": "fixed",
+    "release": "6.3.3-h15",
+    "scope": "Windows or macOS with a portal refresh around the one-hour mark.",
+    "symptoms": "The tunnel drops as the refreshed network configuration is applied.",
+    "signals": [
+      "failed to update network configuration",
+      "network configuration update failed"
+    ],
+    "tests": [
+      "Compare session start, refresh and disconnect timestamps across two incidents.",
+      "Ask the gateway owner to check session lifetime, idle timeout and sign-out reasons. Look for an update error at the same instant."
+    ],
+    "resolution": [
+      "If the period tracks refresh errors, have IT validate the h15 correction with the same portal settings. Preserve configured session limits."
+    ],
+    "verify": "Keep a test session active through a full refresh interval and confirm uninterrupted access to an approved application.",
+    "url": "https://docs.paloaltonetworks.com/globalprotect/release-notes/6-3/globalprotect-addressed-issues/globalprotect-6-3-3-h15-windows-and-macos-addressed-issues"
+  },
+  {
+    "id": "GPC-27513",
+    "title": "Defender protection misreported in HIP",
+    "category": "HIP",
+    "branch": "6.3",
+    "status": "fixed",
+    "release": "6.3.3-h15",
+    "scope": "Windows following a Microsoft Defender update, with access conditioned on real-time protection.",
+    "symptoms": "The host posture report can mark an otherwise protected endpoint as noncompliant.",
+    "signals": [
+      "real-time protection not detected",
+      "real time protection not detected"
+    ],
+    "tests": [
+      "Compare Windows Security status and update time with the corresponding HIP report and gateway match result.",
+      "Verify the product and version identified in the report. Distinguish a stale report from genuinely inactive protection."
+    ],
+    "resolution": [
+      "Route genuine protection gaps to endpoint security. For inconsistent reports, have IT test the h15 correction and request a fresh report."
+    ],
+    "verify": "Real-time protection agrees on the endpoint and gateway and the intended policy matches.",
+    "url": "https://docs.paloaltonetworks.com/globalprotect/release-notes/6-3/globalprotect-addressed-issues/globalprotect-6-3-3-h15-windows-and-macos-addressed-issues"
+  },
+  {
+    "id": "GPC-27281",
+    "title": "HIP cookie rejected after standby",
+    "category": "HIP",
+    "branch": "6.3",
+    "status": "fixed",
+    "release": "6.3.3-h15",
+    "scope": "Desktop endpoints returning from Modern Standby.",
+    "symptoms": "The tunnel comes back, but a rejected authentication cookie prevents the expected HIP match.",
+    "signals": [
+      "Invalid authentication cookie"
+    ],
+    "tests": [
+      "Locate the wake event, tunnel restoration and first HIP transaction. Verify that the rejection belongs to HIP.",
+      "Compare the last successful submission with the gateway policy decision after wake. Keep all cookie values private."
+    ],
+    "resolution": [
+      "Use the approved sign-in flow to renew an expired session. If the pattern recurs, validate a managed build with the h15 fix."
+    ],
+    "verify": "After the next wake, a fresh report is accepted and traffic matches the intended HIP rule.",
+    "url": "https://docs.paloaltonetworks.com/globalprotect/release-notes/6-3/globalprotect-addressed-issues/globalprotect-6-3-3-h15-windows-and-macos-addressed-issues"
+  },
+  {
+    "id": "GPC-26133",
+    "title": "Windows inventory omits part of the build",
+    "category": "Installation",
+    "branch": "6.3",
+    "status": "fixed",
+    "release": "6.3.3-h15",
+    "scope": "Windows inventory collected from the GlobalProtect uninstall entry.",
+    "symptoms": "Management tools can report an incomplete client version.",
+    "signals": [],
+    "tests": [
+      "Compare DisplayVersion with GlobalProtect About and the signed PanGPS.exe file version.",
+      "Check the package identifier in endpoint management before assigning any hotfix label."
+    ],
+    "resolution": [
+      "Keep disputed versions unclassified. Reconcile inventory with the deployment owner and evaluate the h15 inventory correction."
+    ],
+    "verify": "After redeployment and the next inventory cycle, all sources identify the same build.",
+    "url": "https://docs.paloaltonetworks.com/globalprotect/release-notes/6-3/globalprotect-addressed-issues/globalprotect-6-3-3-h15-windows-and-macos-addressed-issues"
+  },
+  {
+    "id": "GPC-26088",
+    "title": "Enforcer restrictions persist after connect",
+    "category": "Connectivity",
+    "branch": "6.3",
+    "status": "fixed",
+    "release": "6.3.3-h15",
+    "scope": "Desktop clients with GlobalProtect Enforcer enabled.",
+    "symptoms": "The tunnel comes up while traffic subject to enforcement remains blocked.",
+    "signals": [
+      "failed to unblock network traffic",
+      "failed to disable enforcer"
+    ],
+    "tests": [
+      "Confirm a tunnel address and a current gateway session. Test an approved application and record the failing phase.",
+      "Ask IT to compare endpoint enforcement state with route selection, gateway denies and HIP status at the same instant."
+    ],
+    "resolution": [
+      "Keep enforcement active. If the local block persists after a healthy sign-in, request a pilot of the h15 fix with unchanged policy."
+    ],
+    "verify": "Approved destinations work after connection and the managed pre-connection restrictions still apply.",
+    "url": "https://docs.paloaltonetworks.com/globalprotect/release-notes/6-3/globalprotect-addressed-issues/globalprotect-6-3-3-h15-windows-and-macos-addressed-issues"
+  },
+  {
+    "id": "GPC-25670",
+    "title": "Gateway connection hangs after standby",
+    "category": "Connectivity",
+    "branch": "6.3",
+    "status": "fixed",
+    "release": "6.3.3-h15",
+    "scope": "Laptop returning from standby on a desktop client.",
+    "symptoms": "The client stays in the connection phase and never establishes the gateway tunnel.",
+    "signals": [
+      "failed to reconnect after wake",
+      "gateway connection timeout"
+    ],
+    "tests": [
+      "Measure the time between wake, network availability and gateway selection. Check for DNS or sign-in errors first.",
+      "Compare with a fresh connection from the same network and inspect the tunnel address and gateway session."
+    ],
+    "resolution": [
+      "If a normal refresh is allowed, use it once and record the result. Ask IT to qualify a client with the h15 wake fix for repeated stalls."
+    ],
+    "verify": "The gateway session and virtual adapter recover after a normal suspend and resume.",
+    "url": "https://docs.paloaltonetworks.com/globalprotect/release-notes/6-3/globalprotect-addressed-issues/globalprotect-6-3-3-h15-windows-and-macos-addressed-issues"
+  },
+  {
+    "id": "GPC-27119",
+    "title": "Hybrid mode resumes with proxy only",
+    "category": "Tunnel",
+    "branch": "6.3",
+    "status": "fixed",
+    "release": "6.3.3-h14",
+    "scope": "Windows Always-On Hybrid after Modern Standby with an expired Explicit Proxy token.",
+    "symptoms": "Successful SAML reauthentication leaves the app enabled without a tunnel.",
+    "signals": [
+      "explicit proxy token expired",
+      "EP token expired"
+    ],
+    "tests": [
+      "Confirm the hybrid policy and expiry time without retaining any token.",
+      "Check for successful SAML, portal refresh and a tunnel teardown in that order. Compare adapter and gateway state."
+    ],
+    "resolution": [
+      "Ask the policy owner to confirm the expected mode. If refresh removes a valid tunnel, deploy the h14 fix through a managed pilot."
+    ],
+    "verify": "After the next normal token renewal the expected tunnel, routes and proxy all recover.",
+    "url": "https://docs.paloaltonetworks.com/globalprotect/release-notes/6-3/globalprotect-addressed-issues/globalprotect-6-3-3-h14-windows-and-macos-addressed-issues"
+  },
+  {
+    "id": "GPC-26946",
+    "title": "HIP report skipped during network handoff",
+    "category": "HIP",
+    "branch": "6.3",
+    "status": "fixed",
+    "release": "6.3.3-h13",
+    "scope": "Windows or macOS moving between Ethernet and Wi-Fi.",
+    "symptoms": "The gateway loses the session when a network transition produces no fresh posture report.",
+    "signals": [
+      "failed to send HIP report",
+      "HIP report submission failed"
+    ],
+    "tests": [
+      "Record the address change and gateway reconnect time. Check PanGPHip for a report generated after the switch.",
+      "Have the gateway owner confirm receipt and user mapping for the new session. Distinguish a missing submission from a rejected one."
+    ],
+    "resolution": [
+      "Request a normal HIP resubmission if available. For repeated omissions, have IT validate the h13 client fix with the same policy."
+    ],
+    "verify": "The gateway receives a new report and retains the intended user mapping after handoff.",
+    "url": "https://docs.paloaltonetworks.com/globalprotect/release-notes/6-3/globalprotect-addressed-issues/globalprotect-6-3-3-h13-windows-and-macos-addressed-issues"
+  },
+  {
+    "id": "GPC-26266",
+    "title": "Memory grows during long sessions",
+    "category": "Performance",
+    "branch": "6.3",
+    "status": "fixed",
+    "release": "6.3.3-h13",
+    "scope": "Windows using WebView2 or a proxy over an extended session.",
+    "symptoms": "Memory associated with proxy streams or embedded browser processes keeps accumulating.",
+    "signals": [],
+    "tests": [
+      "Sample private memory for PanGPS, PanGPA and associated WebView2 processes at regular intervals under a repeatable workload.",
+      "Compare idle recovery after each sign-in or proxy activity cycle with a matched reference endpoint."
+    ],
+    "resolution": [
+      "Preserve the series with process start times. Ask IT to pilot the h13 fix using the same browser and proxy configuration."
+    ],
+    "verify": "After warm-up, memory returns to a stable range between comparable activity cycles.",
+    "url": "https://docs.paloaltonetworks.com/globalprotect/release-notes/6-3/globalprotect-addressed-issues/globalprotect-6-3-3-h13-windows-and-macos-addressed-issues"
+  },
+  {
+    "id": "GPC-25978",
+    "title": "Enhanced split tunnel policy fails to load",
+    "category": "Routing",
+    "branch": "6.3",
+    "status": "fixed",
+    "release": "6.3.3-h13",
+    "scope": "Desktop with Enhanced Split Tunneling configuration hosted on a web server.",
+    "symptoms": "An unsuccessful XML download leaves the regular split tunnel policy active.",
+    "signals": [
+      "failed to download EST",
+      "EST download failed"
+    ],
+    "tests": [
+      "Confirm the assigned policy and document retrieval time. Ask the web owner to check the request method and response code.",
+      "Compare the effective configuration and an approved test application with a working endpoint."
+    ],
+    "resolution": [
+      "Correct a mispublished policy with the web owner. For a method compatibility problem, ask IT to pilot the h13 correction."
+    ],
+    "verify": "The server records a successful download and traffic follows the enhanced policy.",
+    "url": "https://docs.paloaltonetworks.com/globalprotect/release-notes/6-3/globalprotect-addressed-issues/globalprotect-6-3-3-h13-windows-and-macos-addressed-issues"
+  },
+  {
+    "id": "GPC-26687",
+    "title": "Manual HIP resubmission does nothing",
+    "category": "HIP",
+    "branch": "6.3",
+    "status": "known",
+    "release": "6.3.3-h12",
+    "scope": "Windows or macOS with the Resubmit HIP action available.",
+    "symptoms": "The button responds but no new collection or submission follows.",
+    "signals": [],
+    "tests": [
+      "Note the last local and gateway report times. Use the supported resubmission action once.",
+      "Check for a new collection in PanGPHip and receipt on the gateway. Distinguish no action from a failed upload."
+    ],
+    "resolution": [
+      "Record whether scheduled collection still works. Ask the endpoint owner to verify a corrected build with support before rollout."
+    ],
+    "verify": "A single request generates a new report and the gateway acknowledges it.",
+    "url": "https://docs.paloaltonetworks.com/globalprotect/release-notes/6-3/known-issues-related-to-gp-app/globalprotect-6-3-3-h12-windows-and-macos-known-issues"
+  },
+  {
+    "id": "GPC-25776",
+    "title": "Sign-in failure hidden by Connecting status",
+    "category": "Authentication",
+    "branch": "6.3",
+    "status": "fixed",
+    "release": "6.3.3-h12",
+    "scope": "Desktop sign-in through SAML or Cloud Authentication Service.",
+    "symptoms": "Identity verification succeeds while the portal rejects registration. The app keeps showing a pending state.",
+    "signals": [
+      "Portal auth failed but SAML/CAS auth is successful"
+    ],
+    "tests": [
+      "Compare the identity provider success event with the portal decision and gateway session for the same attempt.",
+      "Check for a missing tunnel address and confirm the failure precedes the persistent progress display."
+    ],
+    "resolution": [
+      "Have the identity owner resolve the portal rejection. The h12 correction addresses the misleading status display."
+    ],
+    "verify": "Valid sign-in produces a working tunnel and any later rejection is reported accurately.",
+    "url": "https://docs.paloaltonetworks.com/globalprotect/release-notes/6-3/globalprotect-addressed-issues/globalprotect-6-3-3-h12-windows-and-macos-addressed-issues"
+  },
+  {
+    "id": "GPC-26563",
+    "title": "Original PAC address lost on disconnect",
+    "category": "Proxy",
+    "branch": "6.3",
+    "status": "fixed",
+    "release": "6.3.3-h12",
+    "scope": "Desktop with an existing proxy script replaced by Prisma Access while connected.",
+    "symptoms": "After disconnect, the endpoint keeps the pushed script address.",
+    "signals": [
+      "failed to restore PAC",
+      "failed to restore proxy settings"
+    ],
+    "tests": [
+      "Record the effective script location before connection, during the tunnel and after a permitted disconnect. Remove URL parameters from notes.",
+      "Compare the final setting with the managed baseline and check for competing device policies."
+    ],
+    "resolution": [
+      "Have IT restore the managed proxy configuration and test the h12 correction. Avoid manually bypassing the proxy."
+    ],
+    "verify": "After reconnect and disconnect, the original PAC location returns and an approved website loads.",
+    "url": "https://docs.paloaltonetworks.com/globalprotect/release-notes/6-3/globalprotect-addressed-issues/globalprotect-6-3-3-h12-windows-and-macos-addressed-issues"
+  },
+  {
+    "id": "GPC-26227",
+    "title": "Distant gateway selected after a brief outage",
+    "category": "Performance",
+    "branch": "6.3",
+    "status": "fixed",
+    "release": "6.3.3-h12",
+    "scope": "Desktop with a preferred gateway and a network interruption during selection.",
+    "symptoms": "A remote gateway persists despite recovery of a nearby preferred endpoint.",
+    "signals": [],
+    "tests": [
+      "Compare gateway selection times with network events and confirm the configured preference.",
+      "Measure latency to the approved preferred and selected gateways and have IT check gateway availability at the time of selection."
+    ],
+    "resolution": [
+      "After the local link stabilizes, request a normal refresh if allowed. Pilot the h12 correction for repeated misselection."
+    ],
+    "verify": "Selection follows the configured preference after recovery and application latency returns to baseline.",
+    "url": "https://docs.paloaltonetworks.com/globalprotect/release-notes/6-3/globalprotect-addressed-issues/globalprotect-6-3-3-h12-windows-and-macos-addressed-issues"
+  },
+  {
+    "id": "GPC-24033",
+    "title": "Client freezes as certificate prompt disappears",
+    "category": "Certificates",
+    "branch": "6.3",
+    "status": "fixed",
+    "release": "6.3.3-h9",
+    "scope": "Windows 6.3.3-676 when the portal or gateway requests a client certificate.",
+    "symptoms": "The selector briefly appears and the app becomes unresponsive, even for an optional request.",
+    "signals": [
+      "client certificate request",
+      "request for client certificate"
+    ],
+    "tests": [
+      "Check the exact build. Match the certificate request to a disappearing picker and a Windows application hang event.",
+      "Have IT compare the portal and gateway certificate profiles with a working reference endpoint."
+    ],
+    "resolution": [
+      "If the request is intentional, ask IT to test the h9 fix. Keep client authentication requirements in place."
+    ],
+    "verify": "The prompt responds normally and the connection completes using the expected certificate policy.",
+    "url": "https://docs.paloaltonetworks.com/globalprotect/release-notes/6-3/globalprotect-addressed-issues/globalprotect-6-3-3-h9-windows-and-macos-addressed-issues"
+  },
+  {
+    "id": "GPC-25889",
+    "title": "Session countdown fails to reset",
+    "category": "Tunnel",
+    "branch": "6.3",
+    "status": "fixed",
+    "release": "6.3.3-h9",
+    "scope": "Desktop session extensions, particularly Prisma Access.",
+    "symptoms": "Using the supported extension or refresh action reconnects without renewing the displayed session duration.",
+    "signals": [],
+    "tests": [
+      "Check whether extension is permitted by policy. Record the remaining duration before and after the approved action.",
+      "Ask the gateway owner to compare the actual expiry and session identifier against the displayed timer."
+    ],
+    "resolution": [
+      "Respect the server expiry and use normal reauthentication when needed. If sessions eligible for extension fail, validate the h9 correction."
+    ],
+    "verify": "The renewed session end time agrees with the gateway and the client countdown.",
+    "url": "https://docs.paloaltonetworks.com/globalprotect/release-notes/6-3/globalprotect-addressed-issues/globalprotect-6-3-3-h9-windows-and-macos-addressed-issues"
+  },
+  {
+    "id": "GPC-24835",
+    "title": "Domain exclusions fail on reconnect",
+    "category": "Routing",
+    "branch": "6.3",
+    "status": "fixed",
+    "release": "6.3.3-h7",
+    "scope": "Windows 6.3.3-c711 with domain-based split tunnel exclusions.",
+    "symptoms": "An approved excluded destination moves into the tunnel on a later connection.",
+    "signals": [
+      "TTLMap",
+      "failed to apply domain exclusion"
+    ],
+    "tests": [
+      "Compare the same approved test name and DNS answers before and after a permitted reconnect.",
+      "Correlate the application path with gateway traffic logs. The route table alone cannot establish domain policy behavior."
+    ],
+    "resolution": [
+      "Have IT test the h7 fix with the existing exclusion list and a fresh connection. Preserve any unexpected path as incident evidence."
+    ],
+    "verify": "The excluded test application follows its intended path after reconnect and an included control stays tunneled.",
+    "url": "https://docs.paloaltonetworks.com/globalprotect/release-notes/6-3/globalprotect-addressed-issues/globalprotect-6-3-3-h7-windows-and-macos-addressed-issues"
+  },
+  {
+    "id": "GPC-24755",
+    "title": "Windows truncates a long proxy script URL",
+    "category": "Proxy",
+    "branch": "6.3",
+    "status": "fixed",
+    "release": "6.3.3-h7",
+    "scope": "Windows with a PAC URL longer than 104 characters supplied by the portal.",
+    "symptoms": "The script location may stop at character 104, preventing proxy configuration.",
+    "signals": [],
+    "tests": [
+      "Compare the configured URL length with the effective AutoConfigURL length. Keep the full URL private.",
+      "Check the cutoff position and compare a reference endpoint receiving the same policy."
+    ],
+    "resolution": [
+      "Ask IT to test the h7 correction and redeploy the managed PAC assignment."
+    ],
+    "verify": "The full address arrives unchanged and the intended script loads after connection.",
+    "url": "https://docs.paloaltonetworks.com/globalprotect/release-notes/6-3/globalprotect-addressed-issues/globalprotect-6-3-3-h7-windows-and-macos-addressed-issues"
+  },
+  {
+    "id": "GPC-24880",
+    "title": "Connection loop with non-ANSI profile paths",
+    "category": "Authentication",
+    "branch": "6.3",
+    "status": "fixed",
+    "release": "6.3.3-h7",
+    "scope": "Windows after upgrading to 6.3.3-h2 or h3 with a SAML data path containing non-ANSI characters.",
+    "symptoms": "The app repeatedly exits while handling previous browser data and never reaches the gateway.",
+    "signals": [],
+    "tests": [
+      "Match the start of the loop to the deployment and look for recurring PanGPA failures in Windows Application events.",
+      "Confirm the profile path condition locally without sharing a username. Compare with an unaffected test profile under the same policy."
+    ],
+    "resolution": [
+      "Use managed deployment to pilot the h7 path handling fix. Preserve profile data and browser caches for approved support review."
+    ],
+    "verify": "The same user profile completes SAML and a later reconnect without repeated process exits.",
+    "url": "https://docs.paloaltonetworks.com/globalprotect/release-notes/6-3/globalprotect-addressed-issues/globalprotect-6-3-3-h7-windows-and-macos-addressed-issues"
+  },
+  {
+    "id": "GPC-23549",
+    "title": "Sign-in interrupts the pre-logon tunnel",
+    "category": "Certificates",
+    "branch": "6.3",
+    "status": "fixed",
+    "release": "6.3.3-h4",
+    "scope": "Windows with the pre-logon tunnel rename timeout set to -1.",
+    "symptoms": "The tunnel briefly drops during Windows sign-in alongside a certificate verification failure.",
+    "signals": [
+      "server cert verification failed"
+    ],
+    "tests": [
+      "Check the effective rename timeout and align Windows sign-in with PanGPS tunnel rename and certificate events.",
+      "Have IT validate the gateway name, chain and machine trust before attributing the failure to handoff."
+    ],
+    "resolution": [
+      "Resolve any real certificate problem first. If trust is valid, qualify a supported build containing the h4 fix."
+    ],
+    "verify": "A normal sign-in retains the expected session during the transition without a verification error.",
+    "url": "https://docs.paloaltonetworks.com/globalprotect/release-notes/6-3/globalprotect-addressed-issues/globalprotect-6-3-3-h4-windows-and-macos-addressed-issues"
+  },
+  {
+    "id": "GPC-23654",
+    "title": "Virtual adapter setup times out",
+    "category": "Adapter",
+    "branch": "6.3",
+    "status": "fixed",
+    "release": "6.3.3-h2",
+    "scope": "Windows while the tunnel adapter initializes.",
+    "symptoms": "The app reports a delayed setup and cannot complete the tunnel.",
+    "signals": [
+      "virtual adapter was not set up correctly due to a delay"
+    ],
+    "tests": [
+      "Capture the PANGP adapter status, assigned addresses and driver state at failure.",
+      "Compare adapter initialization time with authentication success and check for pending driver updates or restarts."
+    ],
+    "resolution": [
+      "After saving work, arrange an approved restart if required. Ask IT to pilot a build containing the h2 correction for recurrent delays."
+    ],
+    "verify": "The adapter initializes, obtains the expected tunnel address and passes an approved application test.",
+    "url": "https://docs.paloaltonetworks.com/globalprotect/release-notes/6-3/globalprotect-addressed-issues/globalprotect-6-3-3-h2-windows-and-macos-addressed-issues"
+  },
+  {
+    "id": "GPC-22033",
+    "title": "IPv4 lookups fail in Netty applications",
+    "category": "DNS",
+    "branch": "6.3",
+    "status": "fixed",
+    "release": "6.3.3-h2",
+    "scope": "GlobalProtect 6.3.1 on desktop with an application using io.netty DNS resolution.",
+    "symptoms": "The application fails to obtain an IPv4 address while the tunnel is active.",
+    "signals": [
+      "io.netty.resolver.dns",
+      "DnsNameResolverTimeoutException"
+    ],
+    "tests": [
+      "Compare the application error with a Windows A-record lookup for the same approved name and resolver.",
+      "Record the application version and repeat on a managed reference endpoint. Check for DNS policy differences."
+    ],
+    "resolution": [
+      "If only the Netty path fails, coordinate the application owner and endpoint team to test the client fix listed in 6.3.3-h2."
+    ],
+    "verify": "Both the application and system resolver return the expected IPv4 answer across reconnects.",
+    "url": "https://docs.paloaltonetworks.com/globalprotect/release-notes/6-3/globalprotect-addressed-issues/globalprotect-6-3-3-h2-windows-and-macos-addressed-issues"
+  },
+  {
+    "id": "GPC-22870",
+    "title": "Expired DNS entries misroute shared addresses",
+    "category": "Routing",
+    "branch": "6.3",
+    "status": "fixed",
+    "release": "6.3.3-h2",
+    "scope": "Windows with domain-based split tunneling and names sharing an IP address.",
+    "symptoms": "After TTL expiry, an included destination can follow the path of a previously excluded name.",
+    "signals": [
+      "expired DNS TTL",
+      "failed to remove expired DNS"
+    ],
+    "tests": [
+      "Review existing DNS timestamps, policy assignments and gateway traffic records for the two names.",
+      "Check whether the stale path continued past TTL expiry. Treat any suspected unintended egress as a policy incident."
+    ],
+    "resolution": [
+      "Escalate to the network security owner and validate the h2 correction using approved lab destinations. Keep the existing traffic policy enforced."
+    ],
+    "verify": "The included control remains on the tunnel after DNS expiry and shared address changes.",
+    "url": "https://docs.paloaltonetworks.com/globalprotect/release-notes/6-3/globalprotect-addressed-issues/globalprotect-6-3-3-h2-windows-and-macos-addressed-issues"
+  },
+  {
+    "id": "GPC-21982",
+    "title": "IPv6 traffic takes an unexpected interface",
+    "category": "Routing",
+    "branch": "6.3",
+    "status": "known",
+    "release": "6.3.3",
+    "scope": "Windows 6.3.3 where policy requires IPv6 traffic to use the tunnel.",
+    "symptoms": "Observed egress can differ from the installed IPv6 route.",
+    "signals": [],
+    "tests": [
+      "Compare the assigned IPv6 prefix and interface with the route selected for an approved test destination.",
+      "Ask the gateway owner to confirm actual egress from telemetry. A route entry alone cannot establish where packets traveled."
+    ],
+    "resolution": [
+      "Report unexpected egress to the security owner and pause affected deployment. Validate a supported correction in a controlled environment."
+    ],
+    "verify": "Approved IPv6 test traffic reaches the intended gateway and agrees with the assigned routing policy.",
+    "url": "https://docs.paloaltonetworks.com/globalprotect/release-notes/6-3/known-issues-related-to-gp-app/globalprotect-6-3-3-known-issues"
+  },
+  {
+    "id": "GPC-20983",
+    "title": "Windows remains connecting after sleep",
+    "category": "Connectivity",
+    "branch": "6.3",
+    "status": "known",
+    "release": "6.3.3",
+    "scope": "Windows on the 6.3.3 release after a sleep transition.",
+    "symptoms": "The app remains in the connection phase after Windows resumes.",
+    "signals": [],
+    "tests": [
+      "Check the wake timestamp, restoration of the physical interface, portal resolution and service status.",
+      "Compare gateway selection progress and adapter state with a normal sign-in. Check for a pending authentication prompt."
+    ],
+    "resolution": [
+      "Save diagnostic evidence. The vendor lists restarting PanGPS as a workaround. Have IT perform it only in an approved maintenance window with recovery access."
+    ],
+    "verify": "After resume, a gateway session is present and an approved application responds.",
+    "url": "https://docs.paloaltonetworks.com/globalprotect/release-notes/6-3/known-issues-related-to-gp-app/globalprotect-6-3-3-known-issues"
+  },
+  {
+    "id": "GPC-27973",
+    "title": "Cached configuration flagged after upgrade",
+    "category": "Installation",
+    "branch": "6.2",
+    "status": "fixed",
+    "release": "6.2.8-h19",
+    "scope": "Desktop after an uninstall and an upgrade where previous configuration files remain.",
+    "symptoms": "A configuration integrity warning blocks the connection.",
+    "signals": [
+      "tampered cached portal configuration",
+      "portal configuration has been tampered",
+      "cached portal configuration is tampered"
+    ],
+    "tests": [
+      "Record the exact warning and deployment sequence. Confirm package provenance and the installed build with IT.",
+      "Have security review the alert and compare upgrade logs with a clean managed installation before assuming stale files."
+    ],
+    "resolution": [
+      "Preserve flagged files. Once security clears the incident, use managed repair or deployment of a build with the h19 fix. Keep integrity checks enabled."
+    ],
+    "verify": "The approved client retrieves a validated configuration on first sign-in and the next refresh.",
+    "url": "https://docs.paloaltonetworks.com/globalprotect/release-notes/6-2/globalprotect-addressed-issues/globalprotect-6-2-8-h19-windows-and-macos-addressed-issues"
+  },
+  {
+    "id": "GPC-27707",
+    "title": "Portal certificate rejected before sign-in",
+    "category": "Certificates",
+    "branch": "6.2",
+    "status": "fixed",
+    "release": "6.2.8-h19",
+    "scope": "Windows Connect Before Logon after a client upgrade.",
+    "symptoms": "Validation of the portal certificate fails during the pre-logon connection.",
+    "signals": [
+      "portal certificate verification failed",
+      "failed to verify portal certificate"
+    ],
+    "tests": [
+      "Compare the pre-logon failure with a later interactive sign-in. Confirm the update date.",
+      "Have IT validate the presented portal name, intermediate certificates, device trust and time synchronization."
+    ],
+    "resolution": [
+      "Correct any trust issue using managed certificates. For an upgrade-specific failure with a valid chain, ask IT to test the h19 fix."
+    ],
+    "verify": "The pre-logon tunnel connects with full certificate verification and no warning.",
+    "url": "https://docs.paloaltonetworks.com/globalprotect/release-notes/6-2/globalprotect-addressed-issues/globalprotect-6-2-8-h19-windows-and-macos-addressed-issues"
+  },
+  {
+    "id": "GPC-27403",
+    "title": "Client exits during smart card sign-in",
+    "category": "Authentication",
+    "branch": "6.2",
+    "status": "fixed",
+    "release": "6.2.8-h15",
+    "scope": "Windows with smart card authentication.",
+    "symptoms": "An interruption between client processes terminates the application during sign-in.",
+    "signals": [
+      "smartcard IPC failed",
+      "smart card IPC failed"
+    ],
+    "tests": [
+      "Match the smart card prompt to a client exit, service communication error or Windows crash event.",
+      "Compare reader and middleware versions with a working endpoint. Record only status and timestamps."
+    ],
+    "resolution": [
+      "Have IT fix any reader fault or validate the h15 communication fix with the approved smart card and unchanged sign-in policy."
+    ],
+    "verify": "Sign-in completes and the client stays responsive during a second managed sign-in.",
+    "url": "https://docs.paloaltonetworks.com/globalprotect/release-notes/6-2/globalprotect-addressed-issues/globalprotect-app-6-2-8-h15-windows-and-macos-addressed-issues"
+  },
+  {
+    "id": "GPC-26928",
+    "title": "No gateway failover after sign-in failure",
+    "category": "Connectivity",
+    "branch": "6.2",
+    "status": "fixed",
+    "release": "6.2.8-h15",
+    "scope": "Desktop with multiple eligible gateways after an initial authentication failure.",
+    "symptoms": "The client keeps waiting without attempting another gateway.",
+    "signals": [],
+    "tests": [
+      "Review an existing failed attempt and compare the eligible gateway list with the actual attempts in PanGPS.",
+      "Confirm the policy permits failover. Ask IT to check the first gateway rejection without repeating failed sign-ins."
+    ],
+    "resolution": [
+      "Resolve the underlying identity issue. If selection also stalled, have IT verify the h15 failover correction in a test environment."
+    ],
+    "verify": "After a supported recovery scenario the client follows policy and exits the pending state.",
+    "url": "https://docs.paloaltonetworks.com/globalprotect/release-notes/6-2/globalprotect-addressed-issues/globalprotect-app-6-2-8-h15-windows-and-macos-addressed-issues"
+  },
+  {
+    "id": "GPC-26994",
+    "title": "Missing HIP submissions break user mapping",
+    "category": "HIP",
+    "branch": "6.2",
+    "status": "fixed",
+    "release": "6.2.8-h15",
+    "scope": "Desktop where recurring HIP updates support gateway user mapping.",
+    "symptoms": "An established tunnel intermittently loses the associated user mapping.",
+    "signals": [
+      "No user mapping",
+      "failed to submit HIP report"
+    ],
+    "tests": [
+      "Compare local HIP collection and transmission times with the expected reporting interval.",
+      "Have the gateway owner compare receipt times, mapping expiry and policy matches across the gap."
+    ],
+    "resolution": [
+      "Request an approved posture resubmission and check the new mapping. For repeated transmission gaps, pilot the h15 fix."
+    ],
+    "verify": "The gateway receives consecutive reports and the mapping remains valid across the reporting interval.",
+    "url": "https://docs.paloaltonetworks.com/globalprotect/release-notes/6-2/globalprotect-addressed-issues/globalprotect-app-6-2-8-h15-windows-and-macos-addressed-issues"
+  },
+  {
+    "id": "GPC-27179",
+    "title": "SAML succeeds but portal registration fails",
+    "category": "Authentication",
+    "branch": "6.2",
+    "status": "fixed",
+    "release": "6.2.8-h13",
+    "scope": "Desktop during the return from a SAML identity provider to the portal.",
+    "symptoms": "The identity provider reports success while the client remains disconnected.",
+    "signals": [
+      "portal registration failed",
+      "failed to register with portal"
+    ],
+    "tests": [
+      "Correlate the identity provider result with the portal registration event and gateway session time. Never include assertions in the case.",
+      "Have the identity owner confirm account mapping and app assignment. Compare with a reference build."
+    ],
+    "resolution": [
+      "Correct assignment errors first. If registration fails during the handoff with a valid identity, test the h13 fix under the same sign-in policy."
+    ],
+    "verify": "A fresh SAML session registers with the portal and proceeds to gateway selection.",
+    "url": "https://docs.paloaltonetworks.com/globalprotect/release-notes/6-2/globalprotect-addressed-issues/globalprotect-app-6-2-8-h13-windows-and-macos-addressed-issues"
+  },
+  {
+    "id": "GPC-27177",
+    "title": "Malformed HIP XML rejected",
+    "category": "HIP",
+    "branch": "6.2",
+    "status": "fixed",
+    "release": "6.2.8-h13",
+    "scope": "Desktop clients creating Host Information Profile reports.",
+    "symptoms": "The HIP report contains malformed XML and may fail downstream processing.",
+    "signals": [
+      "invalid HIP XML",
+      "failed to parse HIP report",
+      "invalid HIP report XML"
+    ],
+    "tests": [
+      "Look for format or parse errors at report creation and gateway receipt.",
+      "Confirm whether other endpoints on the same policy submit successfully. Keep raw HIP data in approved storage."
+    ],
+    "resolution": [
+      "Qualify the h13 report generation fix. Generate a fresh report through the supported client action without editing its contents."
+    ],
+    "verify": "The gateway accepts the generated report and the expected posture categories are populated.",
+    "url": "https://docs.paloaltonetworks.com/globalprotect/release-notes/6-2/globalprotect-addressed-issues/globalprotect-app-6-2-8-h13-windows-and-macos-addressed-issues"
+  },
+  {
+    "id": "GPC-24065",
+    "title": "Adapter drops during IPsec fallback",
+    "category": "Adapter",
+    "branch": "6.2",
+    "status": "fixed",
+    "release": "6.2.8-h12",
+    "scope": "Desktop clients permitted to fall back from IPsec to SSL.",
+    "symptoms": "The app shows a connection while traffic stops during a failed tunnel transition.",
+    "signals": [
+      "fall back to SSL",
+      "fallback to SSL",
+      "IPSec to SSL"
+    ],
+    "tests": [
+      "Identify the transport transition in PanGPS. Check for adapter loss and application interruption at the same time.",
+      "Confirm the gateway permits SSL fallback and distinguish a successful routine transition from one that loses the tunnel."
+    ],
+    "resolution": [
+      "Ask the network team to resolve IPsec path problems. For an adapter drop during permitted fallback, test the h12 fix."
+    ],
+    "verify": "During a supervised transport transition the adapter remains available and traffic resumes as expected.",
+    "url": "https://docs.paloaltonetworks.com/globalprotect/release-notes/6-2/globalprotect-addressed-issues/globalprotect-app-6-2-8-h12-windows-and-macos-addressed-issues"
+  },
+  {
+    "id": "GPC-23551",
+    "title": "Stale tunnel address disrupts DNS registration",
+    "category": "DNS",
+    "branch": "6.2",
+    "status": "fixed",
+    "release": "6.2.8-h12",
+    "scope": "Desktop virtual adapter after disconnection from a static tunnel address.",
+    "symptoms": "The endpoint hostname can resolve to an obsolete tunnel address.",
+    "signals": [
+      "DNS registration failed",
+      "failed to register DNS"
+    ],
+    "tests": [
+      "After an authorized disconnect, compare the virtual adapter addresses with the last assigned tunnel address.",
+      "Ask the DNS owner to check record age and whether the hostname resolves to the expected active interface."
+    ],
+    "resolution": [
+      "Have IT validate the h12 address cleanup fix. Route any confirmed stale record cleanup through the DNS owner."
+    ],
+    "verify": "After the next cycle the obsolete address is absent and the expected address resolves from an authorized peer.",
+    "url": "https://docs.paloaltonetworks.com/globalprotect/release-notes/6-2/globalprotect-addressed-issues/globalprotect-app-6-2-8-h12-windows-and-macos-addressed-issues"
+  },
+  {
+    "id": "GPC-24969",
+    "title": "Windows keeps the VPN proxy after disconnect",
+    "category": "Proxy",
+    "branch": "6.2",
+    "status": "fixed",
+    "release": "6.2.8-h12",
+    "scope": "Windows when the portal assigns a different AutoConfigURL during connection.",
+    "symptoms": "The user proxy script setting fails to return to its previous value.",
+    "signals": [
+      "failed to restore AutoConfigURL",
+      "AutoConfigURL restore failed"
+    ],
+    "tests": [
+      "Compare Windows proxy script settings before connection and after a permitted disconnect. Remove sensitive query parameters from records.",
+      "Check for a concurrent device policy refresh and compare the active setting with the managed baseline."
+    ],
+    "resolution": [
+      "Have endpoint management reapply the approved baseline. Test the h12 correction with the original proxy policy in place."
+    ],
+    "verify": "After another cycle the expected AutoConfigURL is restored and approved web access works.",
+    "url": "https://docs.paloaltonetworks.com/globalprotect/release-notes/6-2/globalprotect-addressed-issues/globalprotect-app-6-2-8-h12-windows-and-macos-addressed-issues"
+  },
+  {
+    "id": "GPC-24992",
+    "title": "Embedded sign-in freezes after reboot",
+    "category": "Performance",
+    "branch": "6.2",
+    "status": "fixed",
+    "release": "6.2.8-h11",
+    "scope": "Windows using WebView2 for SAML after startup.",
+    "symptoms": "Portal configuration stalls while multiple browser processes become unresponsive.",
+    "signals": [
+      "Getting Portal Configuration",
+      "WebView2 process failed"
+    ],
+    "tests": [
+      "Measure time to portal configuration after a normal restart and compare with a later refresh.",
+      "Check whether the associated WebView2 processes are unresponsive. Multiple healthy browser processes are expected."
+    ],
+    "resolution": [
+      "Verify the managed WebView2 runtime and ask IT to pilot the h11 process handling fix."
+    ],
+    "verify": "After startup, SAML completes and time to gateway selection returns to the reference range.",
+    "url": "https://docs.paloaltonetworks.com/globalprotect/release-notes/6-2/globalprotect-addressed-issues/globalprotect-app-6-2-8-h11-windows-and-macos-addressed-issues"
+  },
+  {
+    "id": "GPC-26311",
+    "title": "HIP fails on a dual-stack hotspot",
+    "category": "HIP",
+    "branch": "6.2",
+    "status": "fixed",
+    "release": "6.2.8-h11",
+    "scope": "Desktop connected to an NGPA gateway over a dual-stack network.",
+    "symptoms": "The gateway receives no posture report and HIP-based permissions do not apply.",
+    "signals": [
+      "HIP submission failed",
+      "failed to upload HIP report"
+    ],
+    "tests": [
+      "Confirm IPv4 and IPv6 availability on the physical interface and record the gateway type.",
+      "Compare HIP generation and gateway receipt on the hotspot with another approved network using the same policy."
+    ],
+    "resolution": [
+      "Ask IT to validate the h11 correction and review gateway reachability for both address families. Preserve HIP enforcement."
+    ],
+    "verify": "The gateway receives the report and matches the expected policy over the original dual-stack network.",
+    "url": "https://docs.paloaltonetworks.com/globalprotect/release-notes/6-2/globalprotect-addressed-issues/globalprotect-app-6-2-8-h11-windows-and-macos-addressed-issues"
+  },
+  {
+    "id": "GPC-25222",
+    "title": "Guest Wi-Fi redirect goes undetected",
+    "category": "Connectivity",
+    "branch": "6.2",
+    "status": "fixed",
+    "release": "6.2.8-h9",
+    "scope": "Desktop on a captive network whose redirect response is incomplete.",
+    "symptoms": "The client misses the sign-in page despite a redirect from the captive portal.",
+    "signals": [
+      "no data was received from the captive portal",
+      "no data received from captive portal"
+    ],
+    "tests": [
+      "Check for a redirect and an empty-response event in the same detection attempt.",
+      "Ask the guest network owner to verify response formatting and compare detection on a managed test client."
+    ],
+    "resolution": [
+      "Have the network owner correct the response if possible. Ask IT to pilot the h9 detection fix while retaining enforcement."
+    ],
+    "verify": "The intended guest network displays its approved sign-in page, then the VPN connects.",
+    "url": "https://docs.paloaltonetworks.com/globalprotect/release-notes/6-2/globalprotect-addressed-issues/globalprotect-app-6-2-8-h9-windows-and-macos-addressed-issues"
+  },
+  {
+    "id": "GPC-23909",
+    "title": "AAAA lookup fails on a full tunnel",
+    "category": "DNS",
+    "branch": "6.2",
+    "status": "fixed",
+    "release": "6.2.8-h7",
+    "scope": "Desktop 6.2.8-c243 or c263 with no split tunnel configured.",
+    "symptoms": "IPv6 name resolution fails once the VPN connects.",
+    "signals": [
+      "AAAA query failed",
+      "failed to resolve AAAA",
+      "AAAA lookup failed"
+    ],
+    "tests": [
+      "Use an approved dual-stack test name known to have both A and AAAA records. Compare responses through the assigned resolver.",
+      "Check IPv6 DNS assignments against the gateway policy and a working managed client. Separate missing records from timeout or server failure."
+    ],
+    "resolution": [
+      "Ask the DNS owner to correct missing records or resolver settings. For the specified builds, qualify the h7 correction without disabling IPv6."
+    ],
+    "verify": "Both record types resolve through the approved resolver and the IPv6 application path works.",
+    "url": "https://docs.paloaltonetworks.com/globalprotect/release-notes/6-2/globalprotect-addressed-issues/globalprotect-app-6-2-8-h7-windows-and-macos-addressed-issues"
+  },
+  {
+    "id": "GPC-24931",
+    "title": "Authentication server unreachable after roaming",
+    "category": "Authentication",
+    "branch": "6.2",
+    "status": "known",
+    "release": "6.2.8-h6",
+    "scope": "Desktop with Enforcer and endpoint traffic policy enforcement after a Wi-Fi or gateway change or a reboot.",
+    "symptoms": "Embedded SAML cannot reach the authentication service after the network change.",
+    "signals": [
+      "Could not connect to the authentication server",
+      "Can't reach auth server"
+    ],
+    "tests": [
+      "Match the first failure to the network change and confirm DNS and portal reachability.",
+      "Have IT verify both enrollment policies and compare identity provider reachability with a working endpoint on the same network."
+    ],
+    "resolution": [
+      "Keep enforcement active. Send the event sequence and policy identifiers to the VPN owner for a supported build or configuration correction."
+    ],
+    "verify": "The embedded sign-in completes after a normal network transition and the gateway records the session.",
+    "url": "https://docs.paloaltonetworks.com/globalprotect/release-notes/6-2/known-issues-related-to-gp-app/globalprotect-app-6-2-8-h6-windows-and-macos-known-issues"
+  },
+  {
+    "id": "GPC-24922",
+    "title": "Gateway discovery hangs after Modern Standby",
+    "category": "Connectivity",
+    "branch": "6.2",
+    "status": "known",
+    "release": "6.2.8-h6",
+    "scope": "Desktop after waking from Modern Standby.",
+    "symptoms": "Gateway selection fails to finish even though the portal name remains reachable.",
+    "signals": [
+      "finding the best available gateway",
+      "finding best available gateway"
+    ],
+    "tests": [
+      "Confirm that the discovery message has no later gateway selection or success event. Compare wake and link restoration times.",
+      "Check the configured portal name and the eligibility and availability of the assigned gateways with IT."
+    ],
+    "resolution": [
+      "If reachability is healthy, preserve the failed discovery sequence and ask IT to identify a supported correction. Avoid repeated reconnect loops."
+    ],
+    "verify": "The next wake selects a permitted gateway and restores application access.",
+    "url": "https://docs.paloaltonetworks.com/globalprotect/release-notes/6-2/known-issues-related-to-gp-app/globalprotect-app-6-2-8-h6-windows-and-macos-known-issues"
+  }
+]

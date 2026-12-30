@@ -1,0 +1,43 @@
+name: Report a GP/MEDIC bug
+description: Share a reproducible problem using sanitized or synthetic evidence.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue will be public. Keep raw logs, internal addresses, names, tickets, databases and traces private.
+        Contact your support team for help with account access or VPN policy.
+  - type: input
+    id: version
+    attributes:
+      label: GP/MEDIC version and Windows build
+    validations:
+      required: true
+  - type: dropdown
+    id: source
+    attributes:
+      label: Data source
+      options:
+        - Sample data
+        - Imported logs
+        - Live device
+        - Setup or startup
+    validations:
+      required: true
+  - type: input
+    id: client
+    attributes:
+      label: GlobalProtect build, if relevant
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to reproduce
+      description: Include the screen, action and expected result. Prefer the bundled sample or a made-up example.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What happened instead
+      description: Remove any sensitive details before submitting.
+    validations:
+      required: true

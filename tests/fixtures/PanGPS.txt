@@ -1,0 +1,3 @@
+(P1100-T1101)Info( 100): 11/23/26 09:45:10:150 IPsec tunnel established
+(P1100-T1101)Warning( 105): 11/23/26 09:45:18:010 Failed to apply domain exclusion after network change
+(P1100-T1101)Warning( 116): 11/23/26 09:46:00:500 DNS query took 310 ms on the primary resolver

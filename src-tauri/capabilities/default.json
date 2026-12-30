@@ -1,0 +1,13 @@
+{
+  "identifier": "default",
+  "description": "GP/MEDIC desktop capabilities",
+  "windows": [
+    "main"
+  ],
+  "permissions": [
+    "core:default",
+    "shell:allow-open",
+    "fs:allow-write-text-file",
+    "dialog:allow-save"
+  ]
+}

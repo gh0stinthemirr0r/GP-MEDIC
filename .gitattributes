@@ -1,0 +1,13 @@
+# Auto detect text files and perform LF normalization
+* text=auto
+*.png binary
+*.ico binary
+*.ttf binary
+*.woff2 binary
+*.rs text eol=lf
+*.ps1 text eol=lf
+*.ts text eol=lf
+*.svelte text eol=lf
+*.mjs text eol=lf
+*.md text eol=lf
+*.yml text eol=lf

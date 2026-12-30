@@ -1,0 +1,2 @@
+P1200-T1201 11/23/2026 09:45:00:900 Info(50): Portal authentication completed
+P1200-T1201 11/23/2026 09:45:12:143 Info(54): Gateway configuration received
