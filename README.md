@@ -87,6 +87,8 @@ npm run tauri -- dev
 
 The Playwright suite uses Edge on Windows and Chromium elsewhere. Set `GP_CHROMIUM` to a compatible Chromium executable to override it. On an authorized Windows test machine include the local Event Log and route inventory checks with `cargo test --locked --manifest-path src-tauri/Cargo.toml --lib -- --include-ignored`.
 
+An optional [Windows verification workflow](docs/workflows/verify.yml) is supplied as an inactive template. Repository maintainers with workflow permission can review it and copy it to `.github/workflows/verify.yml` to enable manual and pull request runs.
+
 The benchmark checks a synthetic 5,000-event log against the bundled issue library and reports median and maximum elapsed time over ten iterations after warm-up. Use the same machine and workload to compare builds. This measures parsing, sorting, check evaluation and matching. It excludes file access, UI rendering and network latency.
 
 `npm run dev` starts a browser-only Vite workspace. The Windows build helper uses a temporary directory junction for paths containing a literal #. `npm run tauri -- build` builds the desktop binary and requests MSI and NSIS installers in `src-tauri/target/release/bundle`. Filesystem names use `GP-Medic` because the slash is a reserved path separator. Sign and pilot release artifacts through your organization's distribution process.
